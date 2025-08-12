@@ -1,0 +1,56 @@
+{
+  "info": {
+    "name": "DRF Auth Example",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get token (obtain)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"editor\", \"password\": \"editor123\"}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/auth-token/",
+          "host": [
+            "http://127.0.0.1:8000"
+          ],
+          "path": [
+            "api",
+            "auth-token"
+          ]
+        }
+      }
+    },
+    {
+      "name": "List posts (use token)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token <replace_token_here>"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/posts/",
+          "host": [
+            "http://127.0.0.1:8000"
+          ],
+          "path": [
+            "api",
+            "posts"
+          ]
+        }
+      }
+    }
+  ]
+}
